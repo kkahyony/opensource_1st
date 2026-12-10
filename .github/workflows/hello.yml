@@ -1,0 +1,10 @@
+# [1편-1] 워크플로 기본 구조
+# 실행: push 하면 자동 실행
+name: Hello    # 워크플로명
+on: push       # 이벤트
+jobs:          # 잡 정의
+  hello:       # Job ID (자유롭게 지정)
+    runs-on: ubuntu-latest           # Runner
+    steps:                           # Steps 정의
+      - run: echo "Hello, world!!"   # 셸 명령
+      - uses: actions/checkout@v4    # 액션 호출
