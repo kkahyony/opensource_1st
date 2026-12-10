@@ -1,0 +1,11 @@
+# [1편-4b] YAML syntax Error (일부러 틀린 파일)
+# steps: 의 들여쓰기가 runs-on: 과 맞지 않아 YAML 자체를 해석할 수 없음
+#   → steps: 앞의 공백을 4칸으로 맞춰서 고치기
+# 실습: push 후 Actions 탭에서 에러 메시지 확인 → 고쳐서 다시 push
+name: YAML error
+on: push
+jobs:
+  run:
+    runs-on: ubuntu-latest
+     steps:
+      - run: echo "YAML Syntax Error"

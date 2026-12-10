@@ -1,0 +1,23 @@
+# [1편-4c] Run-time Error
+# Step 2에서 0으로 나누기 → 종료 코드가 0이 아니라 실패
+# 실패 이후 Step 3, Logic Error 는 실행되지 않음(skip)
+# 실행: Actions 탭 > Runtime Error Demo > Run workflow
+name: Runtime Error Demo
+on: workflow_dispatch
+jobs:
+  error-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Step 1 - Success
+        run: echo "Step 1 completed"
+
+      - name: Step 2 - Failure
+        run: python -c "print(10 / 0)"
+
+      - name: Step 3 - Will not run
+        run: echo "Step 3 completed"
+
+      # 의도와 다른 결과라도 종료 코드가 0이면 '성공'으로 처리됨
+      - name: Logic Error
+        run: |
+          python -c "print('Result:', 10 + 5 - 3)"

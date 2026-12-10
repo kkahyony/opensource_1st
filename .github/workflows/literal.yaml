@@ -1,0 +1,17 @@
+# [2편-10] Expression - Literal: null, boolean, number, string
+# 실행: Actions 탭 > Literal Example > Run workflow
+# 확인 포인트: null 은 빈 문자열로 출력됨, 문자열 리터럴은 작은따옴표 사용
+name: Literal Example
+on: workflow_dispatch
+jobs:
+  literal:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Literal Test
+        run: |
+          echo "Boolean: ${{ true }}"
+          echo "Integer: ${{ 100 }}"
+          echo "Float: ${{ 3.14 }}"
+          echo "String: ${{ 'Hello GitHub' }}"
+          echo "String: String can also be written in this form"
+          echo "Null: ${{ null }}"

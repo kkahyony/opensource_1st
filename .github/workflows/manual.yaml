@@ -1,0 +1,16 @@
+# [1편-3] 수동 실행 + 입력값(inputs)
+# 실행: Actions 탭 > Manual > Run workflow 에서 greeting 값 입력
+name: Manual
+on:
+  workflow_dispatch:
+    inputs:
+      greeting:
+        type: string
+        default: Hello
+        required: true
+        description: A cheerful word
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "${{ inputs.greeting }}"

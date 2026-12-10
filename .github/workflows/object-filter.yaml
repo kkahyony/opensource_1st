@@ -1,0 +1,19 @@
+# [2편-12] Object filter: fruits.*.name 처럼 * 로 속성만 뽑아 배열 생성
+# 실행: Actions 탭 > Object Filter Example > Run workflow
+name: Object Filter Example
+on: workflow_dispatch
+env:
+  FRUITS: '{"fruits":[{"name":"Apple","price":1000},{"name":"Banana","price":2000},{"name":"Cherry","price":3000}]}'
+jobs:
+  object-filter:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Object Filter Test
+        env:
+          FIRST: ${{ fromJSON(env.FRUITS).fruits[0].name }}                  # 첫 번째 과일 이름
+          NAMES: ${{ join(fromJSON(env.FRUITS).fruits.*.name, ', ') }}       # 모든 과일 이름
+          PRICES: ${{ join(fromJSON(env.FRUITS).fruits.*.price, ', ') }}     # 모든 과일 가격
+        run: |
+          echo "First: $FIRST"
+          echo "Names: $NAMES"
+          echo "Prices: $PRICES"

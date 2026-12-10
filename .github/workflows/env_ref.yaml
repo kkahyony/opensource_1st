@@ -1,0 +1,30 @@
+# [1편-7a] 환경변수 참조: ${{ env.X }} 를 액션 입력값(with)으로 전달
+# 실행: Actions 탭 > ENV_REF > Run workflow
+name: ENV_REF
+on: workflow_dispatch
+env:
+  PYTHON_VERSION: '3.12'
+  APP_NAME: MyPythonApp
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # 액션 호출
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      # 환경변수를 액션의 입력값으로 전달 (셸이 아닌 곳에서 참조)
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      # 셸에서는 $NAME 으로 참조
+      - name: Print Information
+        run: |
+          echo "Application: $APP_NAME"
+          echo "Python Version: $PYTHON_VERSION"
+          python --version
+
+      # 예시 레포에는 pytest 실행 step이 있지만,
+      # 이 저장소에는 테스트 파일이 없어 실패하므로 제외함

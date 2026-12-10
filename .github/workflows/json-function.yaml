@@ -1,0 +1,25 @@
+# [2편-15] JSON 처리 함수: fromJSON(), toJSON()
+# 실행: Actions 탭 > JSON Functions Example > Run workflow
+name: JSON Functions Example
+on: workflow_dispatch
+env:
+  STUDENT: '{"name":"Kim","score":95,"passed":true}'
+jobs:
+  json-functions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: JSON Test
+        env:
+          # fromJSON(): 문자열 → 객체
+          RESULT_NAME: "${{ fromJSON(env.STUDENT).name }}"
+          RESULT_SCORE: "${{ fromJSON(env.STUDENT).score }}"
+          RESULT_PASSED: "${{ fromJSON(env.STUDENT).passed }}"
+
+          # toJSON(): 객체 → JSON 문자열
+          RESULT_JSON: "${{ toJSON(fromJSON(env.STUDENT)) }}"
+        run: |
+          echo "Name: $RESULT_NAME"
+          echo "Score: $RESULT_SCORE"
+          echo "Passed: $RESULT_PASSED"
+          echo "JSON:"
+          echo "$RESULT_JSON"

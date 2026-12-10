@@ -1,0 +1,21 @@
+# [2편-14] 문자열 생성 함수: format(), join()
+# 실행: Actions 탭 > String Creation Example > Run workflow
+# 확인 포인트: join() 에 구분자를 생략하면(RESULT_JOIN_3) 기본 구분자는 ','
+name: String Creation Example
+on: workflow_dispatch
+jobs:
+  string-create:
+    runs-on: ubuntu-latest
+    steps:
+      - name: String Creation Test
+        env:
+          # format(): {0}, {1} 자리에 인수를 채움
+          RESULT_FORMAT_1: ${{ format('Hello {0}', 'GitHub') }}
+          RESULT_FORMAT_2: ${{ format('{0} {1}', 'Hello', 'World') }}
+          RESULT_FORMAT_3: "${{ format('Name: {0}, Age: {1}', 'Kim', 20) }}"
+
+          # join(): 배열 원소를 하나의 문자열로 연결
+          RESULT_JOIN_1: ${{ join(fromJSON('["Apple","Banana","Cherry"]'), ', ') }}
+          RESULT_JOIN_2: ${{ join(fromJSON('["A","B","C"]'), '-') }}
+          RESULT_JOIN_3: ${{ join(fromJSON('["Red","Green","Blue"]')) }}
+        run: printenv | grep '^RESULT_' | sort

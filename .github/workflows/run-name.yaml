@@ -1,0 +1,12 @@
+# [2편-22] run-name: Actions 목록에 보이는 실행 이름을 expression 으로 지정
+# 실행: Actions 탭 > Run Name Example > Run workflow
+# 확인 포인트: 실행 목록에 "Run #번호 by 아이디 on 브랜치" 형태로 표시됨
+name: Run Name Example
+run-name: "Run #${{ github.run_number }} by ${{ github.actor }} on ${{ github.ref_name }}"
+on: workflow_dispatch
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print Hello
+        run: echo "Hello GitHub Actions"

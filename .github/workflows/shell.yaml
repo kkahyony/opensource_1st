@@ -1,0 +1,35 @@
+# [1편-2] 셸 명령: run: | 여러 줄, 조건문, 반복문, 환경변수
+# 실행: Actions 탭 > Shell Command > Run workflow
+name: Shell Command
+on: workflow_dispatch
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check environment
+        run: |
+          echo "Current directory:"
+          pwd
+          echo "File list:"
+          ls -la
+
+      # checkout 전이라 README.md가 없음 → "File not found" 가 나와야 정상
+      - name: Check file
+        run: |
+          if [ -f "README.md" ]; then
+            echo "File exists"
+          else
+            echo "File not found"
+          fi
+
+      - name: Repeat commands
+        run: |
+          for i in 1 2 3
+          do
+            echo "Test $i"
+          done
+
+      - name: Use environment variable
+        env:
+          MESSAGE: Hello!!
+        run: echo "$MESSAGE"

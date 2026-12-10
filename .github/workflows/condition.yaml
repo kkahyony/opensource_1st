@@ -1,0 +1,22 @@
+# [2편-17] 조건 분기: step 의 if
+# 실행: Actions 탭 > Conditional Example > Run workflow (여러 번 실행해 보기)
+# 확인 포인트: run_id 에 '1' 이 있으면 Hello, 없으면 Goodbye
+#             if 는 run 앞에 써도, 뒤에 써도 동작은 같음
+name: Conditional Example
+on: workflow_dispatch
+jobs:
+  conditional:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show Run ID
+        run: echo "Run ID = ${{ github.run_id }}"
+
+      # if를 먼저 작성
+      - name: Print Hello
+        if: ${{ contains(github.run_id, '1') }}
+        run: echo "Hello"
+
+      # run을 먼저 작성
+      - name: Print Goodbye
+        run: echo "Goodbye"
+        if: ${{ !contains(github.run_id, '1') }}

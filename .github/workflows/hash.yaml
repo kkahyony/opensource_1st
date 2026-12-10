@@ -1,0 +1,31 @@
+# [2편-16] 해시 생성 함수: hashFiles()
+# 실행: Actions 탭 > Hash Functions Example > Run workflow
+# 확인 포인트
+#   - hashFiles() 는 워크스페이스(github.workspace) 기준으로 파일을 찾음
+#   - 없는 파일(missing.txt)은 빈 문자열
+#   - checkout 후에는 저장소의 워크플로 파일들로 해시가 만들어짐
+name: Hash Functions Example
+on: workflow_dispatch
+jobs:
+  hash-functions:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. 실습 파일 생성
+      - name: Create Sample File
+        run: |
+          echo "Hello GitHub Actions" > sample.txt
+
+      # 2. 해시 생성
+      - name: Hash Test
+        env:
+          RESULT_HASH: "${{ hashFiles('sample.txt') }}"
+          RESULT_ALL: "${{ hashFiles('*.txt') }}"
+          RESULT_MISSING: "${{ hashFiles('missing.txt') }}"
+        run: printenv | grep '^RESULT_' | sort
+
+      # 3. 저장소 파일 해시
+      - uses: actions/checkout@v5
+      - name: GitHub File Hash
+        env:
+          RESULT_YAML: "${{ hashFiles('.github/workflows/*.yaml') }}"
+        run: printenv | grep '^RESULT_'

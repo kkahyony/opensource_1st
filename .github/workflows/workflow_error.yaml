@@ -1,0 +1,12 @@
+# [1편-4a] Workflow syntax Error (일부러 틀린 파일)
+# YAML 문법은 맞지만 GitHub Actions 키워드가 틀림
+#   - job:    → jobs:    로 고쳐야 함
+#   - run-on: → runs-on: 로 고쳐야 함
+# 실습: push 후 Actions 탭에서 에러 메시지 확인 → 고쳐서 다시 push
+name: Workflow error
+on: push
+job:
+  run:
+    run-on: ubuntu-latest
+    steps:
+      - run: date

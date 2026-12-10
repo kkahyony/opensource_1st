@@ -1,0 +1,28 @@
+# [2편-20] Workflow 실행 건너뛰기: 첫 번째 job 에 조건을 걸기
+# 실행: Actions 탭 > Condition Workflow Example > Run workflow
+# 확인 포인트
+#   - 실행자(actor)가 'guest' 가 아니면 job1 skip → needs 로 연결된 job2, job3 도 모두 skip
+#   - 'guest' 를 내 GitHub 아이디(kkahyony)로 바꿔 push 후 다시 실행하면 전부 실행됨
+name: Condition Workflow Example
+on: workflow_dispatch
+jobs:
+  # 1. guest 계정만 실행 가능
+  job1:
+    if: ${{ github.actor == 'guest' }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Job1 executed successfully"
+
+  # 2. job1이 성공해야 실행
+  job2:
+    needs: job1
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Job2 executed"
+
+  # 3. job2가 성공해야 실행
+  job3:
+    needs: job2
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Job3 executed"

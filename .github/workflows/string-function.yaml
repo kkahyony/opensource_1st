@@ -1,0 +1,19 @@
+# [2편-13] 문자열 비교 함수: contains(), startsWith(), endsWith()
+# 실행: Actions 탭 > String Functions Example > Run workflow
+# 확인 포인트: TEST_CASE 결과로 대소문자 구분 여부 확인
+name: String Functions Example
+on: workflow_dispatch
+jobs:
+  string-functions:
+    runs-on: ubuntu-latest
+    steps:
+      - name: String Comparison Test
+        env:
+          TEST_CONTAINS_1: ${{ contains('Hello GitHub', 'Git') }}
+          TEST_CONTAINS_2: ${{ contains('Hello GitHub', 'Python') }}
+          TEST_STARTSWITH_1: ${{ startsWith('Hello GitHub', 'Hello') }}
+          TEST_STARTSWITH_2: ${{ startsWith('Hello GitHub', 'Git') }}
+          TEST_ENDSWITH_1: ${{ endsWith('Hello GitHub', 'GitHub') }}
+          TEST_ENDSWITH_2: ${{ endsWith('Hello GitHub', 'Hello') }}
+          TEST_CASE: ${{ contains('Hello GitHub', 'github') }}
+        run: printenv | grep '^TEST_' | sort
