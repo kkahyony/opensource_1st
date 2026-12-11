@@ -153,14 +153,6 @@ Error: Process completed with exit code 1.
 - Level 1 ~ 5 quality job 5개 모두 통과
 - 전체 29초
 
-📷 일부러 테스트 깨뜨렸을 때 (pytest 실패)
-
-![pytest fail](docs/images/pytest_fail.png)
-
-📷 일부러 import 안 쓰고 넣었을 때 (ruff 실패)
-
-![ruff fail](docs/images/ruff_fail.png)
-
 ---
 
 ## 6. 트러블슈팅
