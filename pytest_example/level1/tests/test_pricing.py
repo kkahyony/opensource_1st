@@ -1,4 +1,5 @@
-# tests/test_pricing.py
+import pytest
+
 from orderlab.pricing import subtotal
 
 
@@ -10,5 +11,12 @@ def test_subtotal_normal():
     result = subtotal(price, quantity)
     # Assert: 기대 결과 검증
     assert result == 20_000
-    # Assert: 기대 결과 검증
-    assert result == 20_000
+
+
+def test_subtotal_zero():
+    assert subtotal(0, 3) == 0
+
+
+def test_subtotal_negative():
+    with pytest.raises(ValueError):
+        subtotal(-100, 2)
